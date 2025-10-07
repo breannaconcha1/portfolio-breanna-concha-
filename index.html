@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <style>
+    :root {
+      --bg-light: #f4f4f4;
+      --text-light: #333;
+      --bg-dark: #1e1e1e;
+      --text-dark: #f4f4f4;
+      --accent: #4f46e5;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      transition: all 0.3s ease;
+    }
+
+    body.dark {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: var(--accent);
+      color: white;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      margin: 0;
+    }
+
+    nav ul li {
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .theme-toggle {
+      background: white;
+      color: var(--accent);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    section {
+      text-align: center;
+      padding: 3rem 1rem;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    #about p {
+      margin-top: 1rem;
+      line-height: 1.6;
+    }
+
+    .edit-btn {
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    #contact a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <h2>My Portfolio</h2>
+    <ul>
+      <li><a href="#home" style="color: white; text-decoration: none;">Home</a></li>
+      <li><a href="#about" style="color: white; text-decoration: none;">About Me</a></li>
+      <li><a href="#contact" style="color: white; text-decoration: none;">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle">Dark</button>
+  </nav>
+
+  <section id="home">
+    <img src="https://www.shutterstock.com/image-vector/profile-blank-icon-empty-photo-600nw-535853269.jpg" alt="Profile Picture" class="profile-pic" />
+    <h1>Hi, I'm <span style="color: var(--accent);">Breanna C. Concha</span></h1>
+    <p>Welcome to my personal portfolio!</p>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p id="aboutText" contenteditable="false">
+       I'm a 4th-year student at Caraga State University pursuing a degree in Information Technology.
+    </p>
+    <button class="edit-btn" id="editBtn"> Edit</button>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:youremail@example.com">breannaconcha1@gmail.com</a></p>
+    <p>GitHub: <a href="https://github.com/yourusername" target="_blank">github.com/breannaconcha1</a></p>
+  </section>
+
+  <footer>
+    © 2025 Breanna Concha. All rights reserved.
+  </footer>
+
+  <script>
+    // Dark / Light Mode Toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const body = document.body;
+
+    themeToggle.addEventListener("click", () => {
+      body.classList.toggle("dark");
+      if (body.classList.contains("dark")) {
+        themeToggle.textContent = "Light";
+      } else {
+        themeToggle.textContent = "Dark";
+      }
+    });
+
+    // Editable About Section
+    const editBtn = document.getElementById("editBtn");
+    const aboutText = document.getElementById("aboutText");
+    let editing = false;
+
+    editBtn.addEventListener("click", () => {
+      editing = !editing;
+      aboutText.contentEditable = editing;
+      if (editing) {
+        aboutText.focus();
+        editBtn.textContent = "Save";
+        aboutText.style.border = "1px dashed gray";
+        aboutText.style.padding = "5px";
+      } else {
+        editBtn.textContent = "Edit";
+        aboutText.style.border = "none";
+        aboutText.style.padding = "0";
+      }
+    });
+  </script>
+</body>
+</html>
